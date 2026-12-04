@@ -1,4 +1,6 @@
-import { Coffee, Croissant, Pizza, Leaf, CakeSlice, Sandwich, Flame, Citrus, Utensils, Gift } from "lucide-react";
+import { Martini, IceCreamCone, Fish, Sun, Wheat, Coffee, Croissant, Pizza, Leaf, CakeSlice, Sandwich, Flame, Citrus, Utensils, Gift } from "lucide-react";
+
+import "./photo-loyalty.css";
 
 export const cardDesigns = [
   { name: "Café espresso", color: "#b9842d", ink: "#fff5db", background: "radial-gradient(ellipse at 100% 0%, #825131, transparent 62%), #271a15", Icon: Coffee },
@@ -10,6 +12,11 @@ export const cardDesigns = [
   { name: "Burger House", color: "#bb3828", ink: "#431c13", background: "repeating-conic-gradient(#bb3828 0 25%, #ffe8bc 0 50%) bottom / 22px 20px repeat-x, #fff0d4", Icon: Sandwich },
   { name: "Grillades", color: "#ef6732", ink: "#ffead7", background: "linear-gradient(115deg, transparent 68%, #77413266 68% 71%, transparent 71% 74%, #77413266 74% 77%, transparent 77%), linear-gradient(145deg,#191717,#4b251e)", Icon: Flame },
   { name: "Bar à jus", color: "#b1d74c", ink: "#193a31", background: "radial-gradient(circle at 100% 0%,#ffbc77 0 18%,#fff2bf 18% 20%,transparent 20%),linear-gradient(135deg,#dcf6cb,#93d5be)", Icon: Citrus },
+  { name: "Brunch du dimanche", color: "#e2a844", ink: "#422b20", background: "#fff0cd", Icon: Sun, photo: "brunch" },
+  { name: "Comptoir sushi", color: "#b52e27", ink: "#23211f", background: "#f6f2ea", Icon: Fish, photo: "sushi" },
+  { name: "Gelateria", color: "#9f5584", ink: "#542542", background: "#f7e4eb", Icon: IceCreamCone, photo: "glacier" },
+  { name: "Heure cocktail", color: "#965331", ink: "#fff3cd", background: "#321b20", Icon: Martini, photo: "cocktail" },
+  { name: "Ticket trattoria", color: "#38624f", ink: "#1e483c", background: "#faf5df", Icon: Wheat, photo: "trattoria" },
 ];
 export function designFor(color: string) {
   return cardDesigns.find((design) => design.color === color.toLowerCase()) ??
@@ -40,6 +47,31 @@ const faceStyles = {
 export function CardFace({ color, name, logo, target, stamps, reward, rule, enabled = true }: CardFaceProps) {
   const design = designFor(color);
   const { Icon, ink, background } = design;
+  if ("photo" in design && design.photo) {
+    return (
+      <div className={`loyalty-photo lp-${design.photo}`} style={{backgroundColor:background, color:ink}}>
+        <img className="lp-image" src={`/fidelite/${design.photo}.webp`} alt="" loading="lazy" />
+        <header className="lp-head">
+          {logo && <img className="lp-logo" src={logo} alt="" />}
+          <p className="lp-label">Carte de fidélité</p>
+          <p className="lp-name">{name}</p>
+        </header>
+        <div className="lp-progress">
+          <div className="lp-stamps" aria-hidden="true">
+            {Array.from({length:target}, (_, index) => (
+              <span key={index} className={index < stamps ? "lp-earned" : ""}>{index < stamps && <Icon size={17} />}</span>
+            ))}
+          </div>
+          <p className="lp-count">{stamps} / {target} tampons</p>
+        </div>
+        <div className="lp-prize">
+          <Gift size={16} aria-hidden="true" />
+          <div><p className="lp-reward">{reward}</p><p>{rule}</p></div>
+        </div>
+        {(!enabled || stamps >= target) && <p className="lp-status">{!enabled ? "Programme momentanément suspendu." : "Récompense disponible · Présentez votre QR au serveur."}</p>}
+      </div>
+    );
+  }
   const style = faceStyles[design.name as keyof typeof faceStyles] ?? faceStyles["Café espresso"];
   const centered = ["Table bistro", "Pâtisserie", "Boulangerie"].includes(design.name);
   return (

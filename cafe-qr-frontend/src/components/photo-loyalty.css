@@ -1,0 +1,51 @@
+.loyalty-photo {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  width: 100%;
+  max-width: 28rem;
+  min-height: 20rem;
+  margin: 0 auto;
+  overflow: hidden;
+  text-align: left;
+  overflow-wrap: anywhere;
+  border-radius: 1rem;
+  box-shadow: 0 5px 16px #261b171b;
+}
+.lp-image {grid-area: photo; width:100%; height:100%; min-width:0; min-height:0; object-fit:cover}
+.lp-head {grid-area:head; padding:1.2rem 1.2rem .65rem; align-self:center}
+.lp-logo {width:2.5rem; height:2.5rem; object-fit:contain; background:#fff; border-radius:50%; margin-bottom:.4rem}
+.lp-label,.lp-count {font:700 .68rem/1.4 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase}
+.lp-name {font: bold 1.8rem/1.06 Georgia,serif; margin-top:.3rem}
+.lp-progress {grid-area:progress; padding:1rem 1.2rem; align-self:center}
+.lp-stamps {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.4rem; max-width:17rem}
+.lp-stamps span {display:grid; place-items:center; aspect-ratio:1; max-height:2.5rem; border:1.5px solid currentColor; border-radius:50%}
+.lp-earned {background:var(--stamp);color:var(--stamp-ink)}
+.lp-count {margin-top:.55rem}
+.lp-prize {grid-area:prize; display:flex; gap:.55rem; align-items:flex-start; padding:.8rem 1.2rem; font: .83rem/1.4 system-ui,sans-serif}
+.lp-prize svg {flex-shrink:0; margin-top:.2rem}
+.lp-reward {font-weight:750; font-size:1.08rem}
+.lp-status {grid-area:status;padding:.6rem 1.2rem;font-size:.85rem}
+.lp-brunch {--stamp:#684227;--stamp-ink:#fff3d2;grid-template-areas:"head" "photo" "progress" "prize" "status";grid-template-rows:auto 7.5rem auto auto auto;border:2px solid #664329;border-radius:1.8rem .4rem 1.8rem .4rem}
+.lp-brunch .lp-image {width:calc(100% - 2.4rem);justify-self:center;border:5px solid white;transform:rotate(-2deg);box-shadow:0 2px 5px #56352533}
+.lp-brunch .lp-prize {background:#ffce73}
+.lp-sushi {--stamp:#ae2824;--stamp-ink:white;grid-template-columns:minmax(0,1fr) 34%;grid-template-areas:"head photo" "progress photo" "prize prize" "status status";border-radius:.35rem;border-top:.55rem solid #ac3028}
+.lp-sushi .lp-name {font-family:system-ui,sans-serif;font-weight:850}
+.lp-sushi .lp-stamps {grid-template-columns:repeat(4,minmax(0,1fr))}
+.lp-sushi .lp-stamps span {border-radius:.25rem}
+.lp-sushi .lp-prize {background:#242320;color:#fff6e8}
+.lp-glacier {--stamp:#732c57;--stamp-ink:#ffedf6;grid-template-columns:minmax(0,1fr) 38%;grid-template-areas:"head photo" "progress progress" "prize prize" "status status";border:4px double #b97598;border-radius:3rem 3rem .9rem .9rem}
+.lp-glacier .lp-head {padding-right:.35rem}
+.lp-glacier .lp-name {font-style:italic;font-size:1.55rem}
+.lp-glacier .lp-image {width:88%;height:auto;aspect-ratio:3/4;align-self:center;border-radius:50%;border:4px solid #fffcf3;margin:.8rem 0}
+.lp-glacier .lp-prize {border-top:2px dotted #b97598}
+.lp-cocktail {--stamp:#f1cc8e;--stamp-ink:#321b20;grid-template-areas:"head" "progress" "prize" "status";border:1px solid #ac8355}
+.lp-cocktail .lp-image {position:absolute;inset:0;z-index:-2}
+.lp-cocktail::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,#160e12db,#2410188a 48%,#180c10f2)}
+.lp-cocktail .lp-head {padding-top:2rem}.lp-cocktail .lp-prize {background:#24141bdb;border-top:1px solid #cfad73}
+.lp-trattoria {--stamp:#27533f;--stamp-ink:#fffae9;grid-template-areas:"photo" "head" "progress" "prize" "status";grid-template-rows:6rem auto auto auto auto;border-radius:0;border-inline:1px solid #c7c2a4;padding-bottom:.55rem;background-image:linear-gradient(135deg,transparent 75%,#46614a 75%),linear-gradient(225deg,transparent 75%,#46614a 75%);background-size:12px 8px;background-position:bottom;background-repeat:repeat-x}
+.lp-trattoria .lp-head,.lp-trattoria .lp-count,.lp-trattoria .lp-reward {font-family:monospace}
+.lp-trattoria .lp-name {font: bold 1.55rem/1.1 monospace;text-transform:uppercase}
+.lp-trattoria .lp-prize {margin:0 1.2rem;padding-inline:0;border-block:1px dashed #58735b}
+.lp-trattoria .lp-stamps span {border-radius:2px}
